@@ -1,0 +1,78 @@
+# CosmicVoidV1 - Git Ignore Patterns
+
+# Byte-compiled / optimized / DLL files
+*.pyc
+*310.pyc
+*.pyo
+*.pyd
+__pycache__
+*__pycache__*
+*__pycache__/*
+.cpython*
+*.cpython-310.pyc
+
+# AI Models & Large Weights (External)
+models/*
+*.pt
+*.pth
+*.gguf
+**/precise-engine/**
+
+# CosmicVoidV1 User Data & History
+user/
+user/*
+user/history/*
+user/logs/*
+user/scenes/*
+user/cosmic-3d/*
+user/plugin_state/*
+user/prompts-backup/*
+chat_history.json
+*chat_history.json*
+*history.json*
+
+# Backups & Exports
+user_backups/
+user_backups/*
+
+# Logs & Temporary Files
+logs/*
+*.log
+*.tmp
+tmp/
+tmp/*
+.coverage
+.pytest_cache*
+*generated_pings*
+
+# Credentials & Secrets
+.env
+.env.*
+.socks_config
+*config_user.py
+*config_userx.py
+*.db
+
+# Documentation & Project Tracking
+/TODO.md
+CLAUDE.md
+COSMICVOID.md
+DONE.md
+TODO-DONE.md
+MEMORIES.md
+
+# Development & Sandbox Folders
+test.py
+*test.txt
+user-krem
+userx
+userz
+claude/
+.claude/
+infra/
+
+# TTS Engine Artifacts
+tts_kokoro/old/*
+kokoro/kokoro/__pycache__/*
+old/
+old/*
