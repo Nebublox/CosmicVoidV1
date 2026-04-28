@@ -1,0 +1,13 @@
+{
+  "name": "bitcoin",
+  "version": "1.0.0",
+  "description": "Bitcoin — check balance, send BTC, view transactions",
+  "author": "sapphire",
+  "icon": "₿",
+  "url": "https://sapphireblue.dev",
+  "priority": 50,
+  "pip_dependencies": ["bit"],
+  "capabilities": {
+    "tools": ["tools/bitcoin_tool.py"]
+  }
+}
