@@ -34,13 +34,13 @@ PySocks>=1.7.1
 # kokoro
 
 # STT (Faster Whisper)
-faster-whisper>=1.0.3
-torch>=2.5.0
+# faster-whisper>=1.0.3
+# torch>=2.5.0
 
 # Wake Word (OpenWakeWord)
 # Note: openwakeword requires Python 3.11 or 3.12. Python 3.13 is NOT currently supported.
-openwakeword>=0.6.0
-onnxruntime>=1.17.0
+# openwakeword>=0.6.0
+# onnxruntime>=1.17.0
 
 # Image resize for LLM
 Pillow>=10.0.0
