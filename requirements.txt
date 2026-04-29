@@ -4,10 +4,10 @@
 # Core API and Web Interface
 # Pin fastapi<1.0 to avoid breaking Starlette changes
 # FastAPI manages its own starlette dep — don't install starlette separately
-fastapi>=0.109.0,<1.0.0
-uvicorn[standard]>=0.27.0
-python-multipart>=0.0.6
-jinja2>=3.1.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.31.0
+python-multipart>=0.0.12
+jinja2>=3.1.4
 itsdangerous>=2.1.0
 cryptography>=41.0.0
 
@@ -16,8 +16,8 @@ openai>=1.12.0
 anthropic>=0.39.0
 
 # Audio Processing
-numpy>=1.24.0
-sounddevice>=0.4.6
+numpy>=2.1.0
+sounddevice>=0.5.0
 soundfile>=0.12.1
 
 # Tokenization
@@ -29,16 +29,18 @@ beautifulsoup4>=4.12.0
 bcrypt>=4.0.0
 PySocks>=1.7.1
 
-# TTS (Kokoro)
-psutil
-kokoro
+# TTS (Kokoro) - Optional (Requires C++ compiler on Python 3.13+)
+# psutil
+# kokoro
 
 # STT (Faster Whisper)
-faster-whisper>=1.0.0
-torch>=2.0.0
+faster-whisper>=1.0.3
+torch>=2.5.0
 
 # Wake Word (OpenWakeWord)
+# Note: openwakeword requires Python 3.11 or 3.12. Python 3.13 is NOT currently supported.
 openwakeword>=0.6.0
+onnxruntime>=1.17.0
 
 # Image resize for LLM
 Pillow>=10.0.0

@@ -2,6 +2,7 @@
 import logging
 import asyncio
 import json
+import os
 from plugins.discord.daemon import get_client, get_loop
 from plugins.discord.tools.automation_tools import _generate_welcome_image
 
@@ -66,6 +67,7 @@ async def void_walker_join_handler(task, event_data):
     if not channel:
         channel = guild.text_channels[0]
         
+    # The path is now handled inside _generate_welcome_image by default
     image_data = await _generate_welcome_image(str(user_id), username)
     if image_data:
         from discord import File

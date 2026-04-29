@@ -2,7 +2,7 @@ services:
   - type: worker
     name: cosmicvoidv1-bot
     runtime: python
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install --upgrade pip && pip install -r install/requirements-minimal.txt
     startCommand: python main.py
     envVars:
       - key: DISCORD_TOKEN
@@ -12,6 +12,8 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: PYTHON_VERSION
-        value: 3.11
+        value: 3.12.7
       - key: USER_TIMEZONE
         value: UTC
+      - key: SAPPHIRE_FAST_BOOT
+        value: "true"

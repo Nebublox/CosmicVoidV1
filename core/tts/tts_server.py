@@ -13,7 +13,13 @@ import re
 import threading
 import tempfile
 import psutil
-from kokoro import KPipeline
+try:
+    from kokoro import KPipeline
+    KOKORO_AVAILABLE = True
+except ImportError:
+    KOKORO_AVAILABLE = False
+    logger = logging.getLogger(__name__)
+    logger.warning("kokoro library not found. TTS generation will be disabled.")
 
 # Dump Python traceback on SIGSEGV/SIGFPE/SIGABRT to stderr
 faulthandler.enable()
@@ -87,9 +93,13 @@ def schedule_restart(reason: str):
     threading.Thread(target=_exit, daemon=True).start()
 
 # --- Model Setup ---
-logger.info("Loading Kokoro model...")
-pipeline = KPipeline(lang_code='a')
-logger.info(f"Model loaded successfully! Using temp dir: {TEMP_DIR}")
+if KOKORO_AVAILABLE:
+    logger.info("Loading Kokoro model...")
+    pipeline = KPipeline(lang_code='a')
+    logger.info(f"Model loaded successfully! Using temp dir: {TEMP_DIR}")
+else:
+    logger.error("Kokoro model NOT loaded (library missing)")
+    pipeline = None
 os.makedirs(TEMP_DIR, exist_ok=True)
 
 
@@ -225,6 +235,11 @@ class TTSHandler(BaseHTTPRequestHandler):
             speed = DEFAULT_SPEED
 
         generation_start = time.time()
+        if not KOKORO_AVAILABLE or pipeline is None:
+            logger.error("TTS generation requested but Kokoro is not available.")
+            _json_response(self, {'error': 'Kokoro TTS not available on this system'}, 503)
+            return
+
         with pipeline_lock:
             generator = pipeline(text_to_speak, voice=voice, speed=speed)
             # Copy each segment to decouple from PyTorch tensor memory

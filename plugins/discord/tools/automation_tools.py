@@ -65,10 +65,15 @@ def _get_client_and_loop():
     from plugins.discord.daemon import get_client, get_loop
     return get_client(account), get_loop()
 
-async def _generate_welcome_image(user_id, username):
-    banner_path = os.path.join(os.getcwd(), "user", "assets", "welcome_banner.png")
+async def _generate_welcome_image(user_id, username, banner_path=None):
+    if not banner_path:
+        banner_path = os.path.join(os.getcwd(), "plugins", "discord", "assets", "welcome_banner.png")
+    
     if not os.path.exists(banner_path):
-        return None
+        # Fallback to user folder
+        banner_path = os.path.join(os.getcwd(), "user", "assets", "welcome_banner.png")
+        if not os.path.exists(banner_path):
+            return None
     
     img = Image.open(banner_path).convert("RGBA")
     draw = ImageDraw.Draw(img)
